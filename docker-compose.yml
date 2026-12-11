@@ -1,0 +1,26 @@
+services:
+  todo:
+    build:
+      context: ./todo_app
+    image: ${DOCKERHUB_USERNAME:-local}/fastapi-todo:latest
+    container_name: fastapi-todo
+    ports:
+      - "8000:80"
+    volumes:
+      - todo_data:/app/data
+    restart: unless-stopped
+
+  shorturl:
+    build:
+      context: ./shorturl_app
+    image: ${DOCKERHUB_USERNAME:-local}/fastapi-shorturl:latest
+    container_name: fastapi-shorturl
+    ports:
+      - "8001:80"
+    volumes:
+      - shorturl_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  todo_data:
+  shorturl_data:
